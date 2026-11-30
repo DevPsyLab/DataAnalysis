@@ -27,7 +27,9 @@ library("Amelia")
 library("jomo")
 library("parallelly")
 library("future")
+library("future.apply")
 library("furrr")
+library("progressr")
 library("nlme")
 library("lme4")
 library("lmerTest")
@@ -147,7 +149,7 @@ numImputations <- 5 # generally use 100 imputations; this example uses 5 for spe
 ## Detect Cores
 
 ```{r}
-numCores <- parallelly::availableCores() - 1
+numCores <- parallelly::availableCores(omit = 1)
 ```
 
 # Multilevel Multiple Imputation
@@ -368,18 +370,55 @@ This would save a `implist.dat` file that can be used to run the model on the mu
 
 # Parallel Processing
 
+<https://amices.org/mice/articles/parallel.html> (archived at <https://perma.cc/JB66-9P98>)
+
 <https://www.gerkovink.com/miceVignettes/futuremice/Vignette_futuremice.html> (archived at <https://perma.cc/4SNE-RCSR>)
 
 ```{r}
-mi_parallel_mice <- mice::futuremice(
+plan(
+  multisession,
+  workers = numCores)
+
+mi_parallel_mice <- mice::mice(
   dataToImpute,
   method = meth,
   predictorMatrix = pred,
   m = numImputations,
   maxit = 5, # generally use 100 maximum iterations; this example uses 5 for speed
-  parallelseed = 52242,
-  n.core = numCores,
-  packages = "miceadds")
+  seed = 52242,
+  future = TRUE)
+
+mi_parallel_mice$future[c("plan", "workers")]
+
+plan(multisession)
+```
+
+To track progress with a progress bar:
+
+```{r}
+plan(
+  multisession,
+  workers = numCores)
+
+options(progressr.clear = FALSE)
+
+progressr::handlers("cli")
+
+progressr::with_progress(
+  mi_parallel_mice <- mice::mice(
+  dataToImpute,
+  method = meth,
+  predictorMatrix = pred,
+  m = numImputations,
+  maxit = 5, # generally use 100 maximum iterations; this example uses 5 for speed
+  seed = 52242,
+  future = TRUE,
+  print = FALSE)
+)
+
+mi_parallel_mice$future[c("plan", "workers")]
+
+plan(multisession)
 ```
 
 # Imputation Diagnostics
