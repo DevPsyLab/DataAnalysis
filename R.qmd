@@ -174,6 +174,47 @@ In general, RAs should not have an API token.
 1. For antialiased plots in `RStudio`/`Positron`, change the Graphics backend to `Cairo`:
 `Tools → Global Options → Graphics`
 
+Note: to access Universal Naming Convention (UNC) network paths in `Positron` including the lab drive/LSS drives (i.e., those that follow the format of `\\server\share\path`, you may have to either:
+
+- run `Positron` without administrator privileges (i.e., do NOT run as admininstrator), or
+- use a launch script (e.g., create a new shortcut that opens `Positron` with Administrator privileges via `Powershell`)
+    - to do this, save the following as `Launch-Positron.ps1` in `C:\Users\[HawkID]\Documents\`:
+
+    ```bash
+    $share = '\\lc-rs-store24.hpc.uiowa.edu\lss_itpetersen'
+    $lab = Join-Path $share 'Lab'
+    $positron = 'C:\Program Files\Positron\Positron.exe'
+
+    # Connect to the network share if it is not already accessible.
+    if (-not (Test-Path -LiteralPath $lab)) {
+        Write-Host "Connecting to the lab network share..."
+
+        # Use the non-admin account for SMB authentication.
+        & "$env:SystemRoot\System32\net.exe" use $share /user:IOWA\itpetersen * # update HawkID in this line
+
+        if ($LASTEXITCODE -ne 0) {
+            Write-Error "Could not connect to the network share."
+            Read-Host "Press Enter to exit"
+            exit 1
+        }
+    }
+
+    # Verify access before launching Positron.
+    if (-not (Test-Path -LiteralPath $lab)) {
+        Write-Error "The Lab directory is still inaccessible."
+        Read-Host "Press Enter to exit"
+        exit 1
+    }
+
+    # Launch Positron.
+    Start-Process -FilePath $positron
+    ```
+    Then, create a shortcut that points to the following target:
+
+    ```bash
+    C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\itpetersen\Documents\Launch-Positron.ps1"
+    ```
+
 # Lab Package {#sec-petersenlab}
 
 The [`petersenlab` package](https://devpsylab.github.io/petersenlab) is here: <https://devpsylab.github.io/petersenlab>.
