@@ -375,7 +375,7 @@ This would save a `implist.dat` file that can be used to run the model on the mu
 <https://www.gerkovink.com/miceVignettes/futuremice/Vignette_futuremice.html> (archived at <https://perma.cc/4SNE-RCSR>)
 
 ```{r}
-plan(
+future::plan(
   multisession,
   workers = numCores)
 
@@ -390,13 +390,13 @@ mi_parallel_mice <- mice::mice(
 
 mi_parallel_mice$future[c("plan", "workers")]
 
-plan(multisession)
+future::plan(multisession)
 ```
 
 To track progress with a progress bar:
 
 ```{r}
-plan(
+future::plan(
   multisession,
   workers = numCores)
 
@@ -418,7 +418,7 @@ progressr::with_progress(
 
 mi_parallel_mice$future[c("plan", "workers")]
 
-plan(multisession)
+future::plan(multisession)
 ```
 
 # Imputation Diagnostics
