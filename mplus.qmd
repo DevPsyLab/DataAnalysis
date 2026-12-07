@@ -941,7 +941,8 @@ MODEL: ! A = construct 1; B = construct 2
   %BETWEEN%
     [A B Alin Aquad Blin];             ! Fixed intercepts, fixed change slopes
     A B (Aintvar Bintvar);             ! L2 G: Random intercept variances (labels)
-    Alin Blin (Alinvar Blinvar);       ! L2 G: Random linear change variances; consider fixing slope variances at zero for fixed slopes: Alin@0 Blin@0
+    Alin (Alinvar);                    ! L2 G: Random linear change variance (label)
+    Blin@0;                            ! L2 G: Set variance of Blin to 0 for fixed linear change
     A Alin ON sex (XtoYint XtoYlin);   ! sex -> A int, A linear change
     B Blin ON sex (XtoYint XtoYlin);   ! sex -> B int, B linear change
     A Alin B Blin WITH A Alin B Blin;  ! L2 G: covariances for random intercepts and change across outcomes
@@ -1010,7 +1011,8 @@ MODEL: ! A = construct 1; B = construct 2
   %BETWEEN%
     [A B Alin Aquad Blin];             ! Fixed intercepts, fixed change slopes
     A B (Aintvar Bintvar);             ! L2 G: Random intercept variances (labels)
-    Alin Blin (Alinvar Blinvar);       ! L2 G: Random linear change variances; consider fixing slope variances at zero for fixed slopes: Alin@0 Blin@0
+    Alin (Alinvar);                    ! L2 G: Random linear change variance (label)
+    Blin@0;                            ! L2 G: Set variance of Blin to 0 for fixed linear change
     A Alin ON sex ageAtT1;             ! sex + ageAtT1 -> A int, A linear change
     B Blin ON sex ageAtT1;             ! sex + ageAtT1 -> B int, B linear change
     A Alin B Blin WITH A Alin B Blin;  ! L2 G: covariances for random intercepts and change across outcomes
