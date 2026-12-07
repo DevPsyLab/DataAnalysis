@@ -1160,36 +1160,15 @@ DATA IMPUTATION:
 <span>  future <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
 <pre><code>
- iter imp variable
-  1   1  height
-  1   2  height
-  1   3  height
-  1   4  height
-  1   5  height
-  2   1  height
-  2   2  height
-  2   3  height
-  2   4  height
-  2   5  height
-  3   1  height
-  3   2  height
-  3   3  height
-  3   4  height
-  3   5  height
-  4   1  height
-  4   2  height
-  4   3  height
-  4   4  height
-  4   5  height
-  5   1  height
-  5   2  height
-  5   3  height
-  5   4  height
-  5   5  height</code></pre>
+ Imputed 5 chains with future (multisession) on 3 workers, 5 iterations (2.76 secs)</code></pre>
 </div>
 <details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">mi_parallel_mice</span><span class="op">$</span><span class="va">future</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"plan"</span>, <span class="st">"workers"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>NULL</code></pre>
+<pre><code>$plan
+[1] "multisession"
+
+$workers
+[1] 3</code></pre>
 </div>
 <details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">future</span><span class="fu">::</span><span class="fu"><a href="https://future.futureverse.org/reference/plan.html">plan</a></span><span class="op">(</span><span class="va">multisession</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -1218,7 +1197,11 @@ DATA IMPUTATION:
 <span></span>
 <span><span class="va">mi_parallel_mice</span><span class="op">$</span><span class="va">future</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"plan"</span>, <span class="st">"workers"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>NULL</code></pre>
+<pre><code>$plan
+[1] "multisession"
+
+$workers
+[1] 3</code></pre>
 </div>
 <details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">future</span><span class="fu">::</span><span class="fu"><a href="https://future.futureverse.org/reference/plan.html">plan</a></span><span class="op">(</span><span class="va">multisession</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -1368,9 +1351,16 @@ DATA IMPUTATION:
 <details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_lm_pooled</span> <span class="op">&lt;-</span> <span class="fu">mice</span><span class="fu">::</span><span class="fu"><a href="https://amices.org/mice/reference/pool.html">pool</a></span><span class="op">(</span><span class="va">fit_lm</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit_lm_pooled</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-error">
-<pre><code>Error:
-! arguments imply differing number of rows: 1, 0</code></pre>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>Class: mipo    m = 5 
+         term m   estimate      ubar        b         t dfcom       df
+1 (Intercept) 5 128.944101 472.85347 28.54349 507.10565   231 171.7277
+2         age 5  -9.954841 312.62175 19.62630 336.17331   231 168.8537
+3    Occasion 5   4.154651  19.60401  1.17008  21.00811   231 172.5384
+         riv     lambda        fmi
+1 0.07243720 0.06754447 0.07821771
+2 0.07533565 0.07005780 0.08088029
+3 0.07162289 0.06683591 0.07746793</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -1378,7 +1368,7 @@ DATA IMPUTATION:
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["term"],"name":[1],"type":["fct"],"align":["left"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["std.error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["statistic"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["df"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["p.value"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"(Intercept)","2":"129.438605","3":"22.22292","4":"5.8245531","5":"202.6802","6":"2.220406e-08"},{"1":"age","2":"-9.578321","3":"18.06199","4":"-0.5303025","5":"203.4844","6":"5.964804e-01"},{"1":"Occasion","2":"4.074297","3":"4.52140","4":"0.9011142","5":"204.1678","6":"3.685893e-01"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["term"],"name":[1],"type":["fct"],"align":["left"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["std.error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["statistic"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["df"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["p.value"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"(Intercept)","2":"128.944101","3":"22.51901","4":"5.7260120","5":"171.7277","6":"4.502085e-08"},{"1":"age","2":"-9.954841","3":"18.33503","4":"-0.5429411","5":"168.8537","6":"5.878863e-01"},{"1":"Occasion","2":"4.154651","3":"4.58346","4":"0.9064443","5":"172.5384","6":"3.659649e-01"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -1397,9 +1387,16 @@ DATA IMPUTATION:
 <details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fit_lmer_pooled</span> <span class="op">&lt;-</span> <span class="fu">mice</span><span class="fu">::</span><span class="fu"><a href="https://amices.org/mice/reference/pool.html">pool</a></span><span class="op">(</span><span class="va">fit_lmer</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fit_lmer_pooled</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-error">
-<pre><code>Error:
-! arguments imply differing number of rows: 1, 0</code></pre>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>Class: mipo    m = 5 
+         term m   estimate      ubar        b          t dfcom       df
+1 (Intercept) 5 130.504459 94.245441 28.60623 128.572913   229 41.96416
+2         age 5  -8.684236 60.868446 19.66827  84.470370   229 39.01627
+3    Occasion 5   3.836828  3.816949  1.17152   5.222774   229 41.42417
+        riv    lambda       fmi
+1 0.3642348 0.2669884 0.2995926
+2 0.3877530 0.2794107 0.3137112
+3 0.3683109 0.2691719 0.3020742</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -1407,7 +1404,7 @@ DATA IMPUTATION:
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["term"],"name":[1],"type":["fct"],"align":["left"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["std.error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["statistic"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["df"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["p.value"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"(Intercept)","2":"130.90722","3":"11.692837","4":"11.1955061","5":"91.41894","6":"7.898809e-19"},{"1":"age","2":"-8.38242","3":"9.432491","4":"-0.8886751","5":"90.20628","6":"3.765413e-01"},{"1":"Occasion","2":"3.77516","3":"2.357130","4":"1.6015917","5":"92.62682","6":"1.126510e-01"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["term"],"name":[1],"type":["fct"],"align":["left"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["std.error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["statistic"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["df"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["p.value"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"(Intercept)","2":"130.504459","3":"11.339000","4":"11.509345","5":"41.96416","6":"1.452545e-14"},{"1":"age","2":"-8.684236","3":"9.190776","4":"-0.944886","5":"39.01627","6":"3.505321e-01"},{"1":"Occasion","2":"3.836828","3":"2.285339","4":"1.678888","5":"41.42417","6":"1.007030e-01"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -1427,21 +1424,21 @@ DATA IMPUTATION:
 <div class="cell-output cell-output-stdout">
 <pre><code>$fit
        fit      lwr      upr
-1 143.0912 126.6977 159.4847
-2 144.7508 128.3986 161.1030
-3 146.0963 129.7770 162.4156
-4 147.3095 130.8591 163.7599
-5 149.8360 133.5256 166.1463
-6 151.5224 135.2058 167.8390
+1 143.0536 126.6018 159.5072
+2 144.6986 128.2885 161.1106
+3 146.0171 129.6404 162.3917
+4 147.1983 130.6873 163.7010
+5 149.7442 133.3751 166.1169
+6 151.4171 135.0412 167.7971
 
 $se.fit
-[1] 1.1025053 0.9291539 0.7638337 1.3045752 0.7125974 0.7486208
+[1] 1.1102867 0.9329513 0.7490581 1.3051657 0.7222257 0.7632657
 
 $df
-[1]  1460.8931  1415.7428   637.8606   935.7190  6385.4620 20758.0027
+[1] 170.5257 175.9031 196.2680 169.7688 187.1837 186.6165
 
 $residual.scale
-[1] 8.290191</code></pre>
+[1] 8.277748</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -1495,51 +1492,49 @@ other attached packages:
  [1] MplusAutomation_1.4 broom.mixed_0.2.9.7 lmerTest_3.2-1     
  [4] lme4_2.1-0          Matrix_1.7-6        nlme_3.1-171       
  [7] progressr_1.1.0     furrr_0.4.0         future.apply_1.21.0
-[10] future_1.82.0       parallelly_1.50.0   jomo_2.7-6         
+[10] future_1.83.0       parallelly_1.50.0   jomo_2.7-6         
 [13] Amelia_1.8.3        Rcpp_1.1.2          mitml_0.4-5        
-[16] miceadds_3.20-10    micemd_1.11.0       mice_3.19.0        
+[16] miceadds_3.21-8     micemd_1.11.0       mice_3.20.0        
 [19] psych_2.6.9         lubridate_1.9.5     forcats_1.0.1      
 [22] stringr_1.6.0       dplyr_1.2.1         purrr_1.2.2        
 [25] readr_2.2.0         tidyr_1.3.2         tibble_3.3.1       
-[28] ggplot2_4.0.4       tidyverse_2.0.0    
+[28] ggplot2_4.0.5       tidyverse_2.0.0    
 
 loaded via a namespace (and not attached):
   [1] RColorBrewer_1.1-3  jsonlite_2.0.0      GJRM_0.2-6.9       
-  [4] shape_1.4.6.1       magrittr_2.0.5      farver_2.1.2       
-  [7] nloptr_2.2.1        rmarkdown_2.32      vctrs_0.7.3        
- [10] minqa_1.2.8         htmltools_0.5.9     survey_4.5         
- [13] broom_1.0.13        pracma_2.4.6        htmlwidgets_1.6.4  
- [16] gsubfn_0.7          plyr_1.8.9          copula_1.1-7       
- [19] sfsmisc_1.1-26      lifecycle_1.0.5     startupmsg_1.0.0   
- [22] iterators_1.0.14    pkgconfig_2.0.3     R6_2.6.1           
- [25] fastmap_1.2.0       rbibutils_2.4.1     magic_1.6-1-1      
- [28] digest_0.6.39       numDeriv_2016.8-1.1 ismev_1.43         
- [31] timechange_0.4.0    pspline_1.0-21      httr_1.4.9         
- [34] abind_1.4-8         mgcv_1.9-4          compiler_4.6.2     
- [37] mvmeta_1.0.3        pander_0.6.6        withr_3.0.3        
- [40] gsl_2.1-9           S7_1.0.0            backports_1.5.1    
- [43] DBI_1.3.0           fastDummies_1.7.6   pan_2.0            
- [46] MASS_7.3-66         distr_2.9.7         VineCopula_2.6.1   
- [49] tools_4.6.2         pbivnorm_0.6.0      foreign_0.8-92     
- [52] trust_0.1-9         otel_0.3.0          nnet_7.3-21        
- [55] glue_1.8.1          stabledist_0.7-2    grid_4.6.2         
- [58] checkmate_2.3.4     cluster_2.1.8.3     generics_0.1.4     
- [61] gtable_0.3.6        tzdb_0.5.0          data.table_1.18.6.1
- [64] hms_1.1.4           foreach_1.5.2       pillar_1.11.1      
- [67] mitools_2.7         splines_4.6.2       lattice_0.23-1     
- [70] survival_3.8-12     gmp_0.7-5.1         tidyselect_1.2.1   
- [73] ADGofTest_0.3       knitr_1.52          reformulas_0.4.4   
- [76] stats4_4.6.2        xfun_0.62           texreg_1.40        
- [79] mixmeta_1.2.2       matrixStats_1.5.0   proto_1.0.0        
- [82] scam_1.2-23         stringi_1.8.9       VGAM_1.1-14        
- [85] yaml_2.3.12         boot_1.3-32         evaluate_1.0.5     
- [88] codetools_0.2-20    evd_2.3-7.1         cli_3.6.6          
- [91] rpart_4.1.27        xtable_1.8-8        Rdpack_2.6.6       
- [94] distrEx_2.9.6       globals_0.20.0      coda_0.19-4.1      
- [97] parallel_4.6.2      listenv_1.1.0       gamlss.dist_6.1-11 
-[100] Rmpfr_1.1-3         glmnet_5.2          mvtnorm_1.5-0      
-[103] scales_1.4.0        pcaPP_2.0-7         rlang_1.3.0        
-[106] mnormt_2.1.2       </code></pre>
+  [4] magrittr_2.0.5      farver_2.1.2        nloptr_2.2.1       
+  [7] rmarkdown_2.32      vctrs_0.7.3         minqa_1.2.8        
+ [10] htmltools_0.5.9     survey_4.5          broom_1.0.13       
+ [13] pracma_2.4.6        htmlwidgets_1.6.4   gsubfn_0.7         
+ [16] plyr_1.8.9          copula_1.1-7        sfsmisc_1.1-26     
+ [19] lifecycle_1.0.5     startupmsg_1.0.0    pkgconfig_2.0.3    
+ [22] R6_2.6.1            fastmap_1.2.0       rbibutils_2.4.1    
+ [25] magic_1.6-1-1       digest_0.6.39       numDeriv_2016.8-1.1
+ [28] ismev_1.43          timechange_0.4.0    pspline_1.0-21     
+ [31] httr_1.4.9          abind_1.4-8         mgcv_1.9-4         
+ [34] compiler_4.6.2      mvmeta_1.0.3        pander_0.6.6       
+ [37] withr_3.0.3         gsl_2.1-9           S7_1.0.1           
+ [40] backports_1.5.1     DBI_1.4.0           fastDummies_1.7.6  
+ [43] pan_2.0             MASS_7.3-66         distr_2.9.7        
+ [46] VineCopula_2.6.1    tools_4.6.2         pbivnorm_0.6.0     
+ [49] foreign_0.8-92      trust_0.1-9         otel_0.3.0         
+ [52] nnet_7.3-21         glue_1.8.1          stabledist_0.7-2   
+ [55] grid_4.6.2          checkmate_2.3.4     cluster_2.1.8.3    
+ [58] generics_0.1.4      gtable_0.3.6        tzdb_0.5.0         
+ [61] data.table_1.18.6.1 hms_1.1.4           pillar_1.11.1      
+ [64] mitools_2.7         splines_4.6.2       lattice_0.23-1     
+ [67] survival_3.8-12     gmp_0.7-5.1         tidyselect_1.2.1   
+ [70] ADGofTest_0.3       knitr_1.52          reformulas_0.4.4   
+ [73] stats4_4.6.2        xfun_0.63           mixmeta_1.2.2      
+ [76] texreg_1.40         matrixStats_1.5.0   proto_1.0.0        
+ [79] scam_1.2-23         stringi_1.8.9       VGAM_1.1-14        
+ [82] yaml_2.3.12         boot_1.3-32         evaluate_1.0.5     
+ [85] codetools_0.2-20    evd_2.3-7.1         cli_3.6.6          
+ [88] rpart_4.1.27        xtable_1.8-8        Rdpack_2.6.6       
+ [91] distrEx_2.9.6       globals_0.20.0      coda_0.19-4.1      
+ [94] parallel_4.6.2      listenv_1.1.0       gamlss.dist_6.1-11 
+ [97] Rmpfr_1.1-3         mvtnorm_1.5-0       scales_1.4.0       
+[100] pcaPP_2.0-7         rlang_1.3.0         mnormt_2.1.2       </code></pre>
 </div>
 </div>
 
