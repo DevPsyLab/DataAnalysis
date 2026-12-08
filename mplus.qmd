@@ -969,6 +969,14 @@ Further extensions:
 
 ### Types of Effects {#sec-msem-lcm-sr-effects}
 
+Before estimating a LCM-SR model, it is first helpful to determine the best-fitting form of change for each construct (fit using separate growth curve models), e.g.:
+
+- [random intercepts, no slopes](#sec-msem-lcm-sr-effects-intrandom-slpno)
+- [random intercepts, fixed (linear) slopes](#sec-msem-lcm-sr-effects-intrandom-slpfixed)
+- [random intercepts, random (linear) slopes](#sec-msem-lcm-sr-effects-intrandom-slprandom)
+- [random intercepts, random linear slopes, fixed quadratic slopes](#sec-msem-lcm-sr-effects-intrandom-linslprandom-quadslpfixed)
+- [random intercepts, random linear slopes, random quadratic slopes](#sec-msem-lcm-sr-effects-intrandom-linslprandom-quadslprandom)
+
 #### Intercepts {#sec-msem-lcm-sr-effects-int}
 
 ##### No Intercepts {#sec-msem-lcm-sr-effects-int-no}
@@ -1045,8 +1053,8 @@ Note: if slopes are fixed (across people) for a construct, you cannot examine as
     [A];         ! estimate mean of intercept
     A (Aintvar); ! estimate variance of intercept
 
-    [Alin]; ! estimate mean of (linear) slope
-    Alin@0; ! fix variance of (linear) slope to zero
+    [Alin];      ! estimate mean of (linear) slope
+    Alin@0;      ! fix variance of (linear) slope to zero
 ```
 
 Note: if slopes are fixed (across people) for a construct, you cannot examine associations with the slopes for that construct because the slope term has a variance of zero.
@@ -1058,11 +1066,47 @@ Note: if slopes are fixed (across people) for a construct, you cannot examine as
     Alin | A ON time; ! estimate (linear) slope
 
   %BETWEEN%
-    [A];         ! estimate mean of intercept
-    A (Aintvar); ! estimate variance of intercept
+    [A];            ! estimate mean of intercept
+    A (Aintvar);    ! estimate variance of intercept
 
     [Alin];         ! estimate mean of (linear) slope
     Alin (Alinvar); ! estimate variance of (linear) slope
+```
+
+##### Random Intercepts, Random Linear Slopes, Fixed Quadratic Slopes {#sec-msem-lcm-sr-effects-intrandom-linslprandom-quadslpfixed}
+
+```
+  %WITHIN%
+    Alin  | A ON time;   ! estimate (linear) slope
+    Aquad | A ON timesq; ! estimate (quadratic) slope
+
+  %BETWEEN%
+    [A];            ! estimate mean of intercept
+    A (Aintvar);    ! estimate variance of intercept
+
+    [Alin];         ! estimate mean of linear slope
+    Alin (Alinvar); ! estimate variance of linear slope
+
+    [Aquad];        ! estimate mean of quadratic slope
+    Aquad@0;        ! fix variance of quadratic slope to zero
+```
+
+##### Random Intercepts, Random Linear Slopes, Fixed Quadratic Slopes {#sec-msem-lcm-sr-effects-intrandom-linslprandom-quadslprandom}
+
+```
+  %WITHIN%
+    Alin  | A ON time;   ! estimate (linear) slope
+    Aquad | A ON timesq; ! estimate (quadratic) slope
+
+  %BETWEEN%
+    [A];              ! estimate mean of intercept
+    A (Aintvar);      ! estimate variance of intercept
+
+    [Alin];           ! estimate mean of linear slope
+    Alin (Alinvar);   ! estimate variance of linear slope
+
+    [Aquad];          ! estimate mean of quadratic slope
+    Aquad (Aquadvar); ! estimate variance of quadratic slope
 ```
 
 ### LCM-SR in Accelerated Longitudinal Study: Accounting for Age at T1 and Time in Study {#sec-msem-lcm-sr-ageAtT1}
