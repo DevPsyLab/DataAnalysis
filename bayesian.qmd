@@ -20,8 +20,11 @@ library("lme4")
 library("rstan")
 library("brms")
 library("bayestestR")
+library("broom.mixed")
+library("tidybayes")
 library("mice")
 library("easystats")
+library("tidyverse")
 ```
 
 ## Simulate Data
@@ -163,6 +166,109 @@ performance::r2(fit_sleep3)
 
 ```{r}
 plot(fit_sleep3, ask = FALSE)
+```
+
+### Regression Coefficients
+
+#### Unstandardized Regression Coefficients
+
+```{r}
+fit_sleep3_tidy <- broom.mixed::tidy(
+  fit_sleep3,
+  effects = "fixed",
+  conf.int = TRUE
+)
+
+ggplot(
+  fit_sleep3_tidy,
+  aes(
+    x = term,
+    y = estimate
+  )
+) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
+  geom_point() +
+  geom_errorbar(
+    aes(
+      ymin = conf.low,
+      ymax = conf.high
+    ),
+    width = 0.2
+  ) +
+  coord_flip() + # flip axes for readability
+  labs(
+    title = "Posterior Distributions and 95% Credible Intervals",
+    x = "Predictor",
+    y = "Posterior Estimate"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+fit_sleep3 |>
+  tidybayes::tidy_draws() |>
+  select(starts_with("b_")) |>
+  pivot_longer(
+    everything(),
+    names_to = "term",
+    values_to = "estimate"
+  ) |>
+  mutate(term = sub("^b_", "", term)) |>
+  ggplot(
+    aes(
+      x = estimate,
+      y = term
+    )
+  ) +
+  geom_vline(
+    xintercept = 0,
+    linetype = "dashed"
+  ) +
+  stat_halfeye() + # by default, .width shows the 66% (thick line) and 95% (thin line) credible intervals
+  labs(
+    title = "Posterior Distributions of Regression Coefficients\nwith 66% and 95% Credible Intervals",
+    x = "Predictor",
+    y = "Posterior Estimate"
+  ) +
+  theme_minimal()
+```
+
+#### Standardized Regression Coefficients
+
+```{r}
+fit_sleep3_standardized <- effectsize::standardize_parameters(
+  fit_sleep3,
+  method = "posthoc")
+
+ggplot(
+  fit_sleep3_standardized,
+  aes(
+    x = Parameter,
+    y = Std_Median
+  )
+) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
+  geom_point() +
+  geom_errorbar(
+    aes(
+      ymin = CI_low,
+      ymax = CI_high
+    ),
+    width = 0.2
+  ) +
+  coord_flip() + # flip axes for readability
+  labs(
+    title = "Standardized Regression Coefficients with 95% CI",
+    x = "Predictor",
+    y = "Standardized Coefficient Estimate"
+  ) +
+  theme_minimal()
 ```
 
 ### Visualize Predictions
