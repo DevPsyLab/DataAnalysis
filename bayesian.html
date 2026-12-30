@@ -1502,29 +1502,29 @@ Formula: Y2 ~ s(X) + s(M) + t2(X, M) + (1 | id)
 
 Smoothing Spline Hyperparameters:
             Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-sds(sX_1)       1.12      0.86     0.07     3.27 1.23       14       35
-sds(sM_1)       0.63      0.55     0.05     2.05 1.06       49       82
-sds(t2XM_1)     1.72      1.38     0.10     4.63 1.19       15       23
-sds(t2XM_2)     2.06      1.26     0.41     5.28 1.10       28      119
-sds(t2XM_3)    31.11     11.00    18.66    63.96 1.44        8       14
+sds(sX_1)       2.07      1.82     0.08     5.91 2.05        5       25
+sds(sM_1)       1.11      0.85     0.09     2.87 1.32       10       43
+sds(t2XM_1)     1.48      1.03     0.28     4.25 1.09       46      105
+sds(t2XM_2)     1.43      1.26     0.25     4.81 1.22       15       74
+sds(t2XM_3)    27.70      6.01    18.22    39.90 1.65        7       54
 
 Multilevel Hyperparameters:
 ~id (Number of levels: 100) 
               Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-sd(Intercept)     0.17      0.06     0.06     0.29 1.43        8       22
+sd(Intercept)     0.15      0.07     0.01     0.27 1.80        6       17
 
 Regression Coefficients:
           Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-Intercept    -0.06      0.32    -0.49     0.77 1.27       12       14
-sX_1       -145.39   2341.96 -4290.24  3694.72 3.32        4       12
-sM_1        798.37   1682.29 -2620.57  3558.21 2.81        5       12
-t2XM_1      100.28    218.31  -347.26   449.56 2.78        5       13
-t2XM_2       13.51    276.75  -433.23   509.53 3.31        4       12
-t2XM_3       -2.26     12.14   -15.80    22.50 2.20        5       16
+Intercept     0.18      0.78    -0.89     1.82 2.26        5       13
+sX_1        861.11   2517.61 -1656.48  6163.35 3.10        5       12
+sM_1        995.12   3350.59 -5250.21  6644.01 3.53        4       11
+t2XM_1      129.57    423.17  -665.82   839.64 3.52        4       11
+t2XM_2     -105.19    289.15  -722.80   168.15 2.98        5       12
+t2XM_3       -6.61     12.39   -25.85    15.57 3.54        4       11
 
 Further Distributional Parameters:
       Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-sigma     1.02      0.03     0.97     1.08 1.41        9       23
+sigma     1.01      0.02     0.98     1.06 1.39        9       23
 
 Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -1540,23 +1540,23 @@ scale reduction factor on split chains (at convergence, Rhat = 1).</code></pre>
 Component   |   Parameter | Std. Median |              95% CI
 -------------------------------------------------------------
 conditional | (Intercept) |        0.00 | [    0.00,    0.00]
-conditional |        sX_1 |      -58.85 | [-2582.38, 2223.92]
-conditional |        sM_1 |      555.65 | [-1577.37, 2141.75]
-conditional |      t2XM_1 |       74.73 | [ -209.03,  270.60]
-conditional |      t2XM_2 |        3.52 | [ -260.77,  306.69]
-conditional |      t2XM_3 |       -4.31 | [   -9.51,   13.55]
-smooth_sd   |        sX_1 |        0.55 | [    0.04,    1.97]
-smooth_sd   |        sM_1 |        0.27 | [    0.03,    1.24]
-smooth_sd   |      t2XM_1 |        0.88 | [    0.06,    2.79]
-smooth_sd   |      t2XM_2 |        1.09 | [    0.25,    3.18]
-smooth_sd   |      t2XM_3 |       16.93 | [   11.23,   38.50]
-sigma       |       sigma |        0.61 | [    0.59,    0.65]</code></pre>
+conditional |        sX_1 |       60.82 | [ -997.07, 3709.84]
+conditional |        sM_1 |      515.59 | [-3160.20, 3999.16]
+conditional |      t2XM_1 |       69.61 | [ -400.77,  505.40]
+conditional |      t2XM_2 |       -5.25 | [ -435.06,  101.21]
+conditional |      t2XM_3 |       -5.70 | [  -15.56,    9.37]
+smooth_sd   |        sX_1 |        0.97 | [    0.05,    3.56]
+smooth_sd   |        sM_1 |        0.58 | [    0.05,    1.73]
+smooth_sd   |      t2XM_1 |        0.78 | [    0.17,    2.56]
+smooth_sd   |      t2XM_2 |        0.59 | [    0.15,    2.90]
+smooth_sd   |      t2XM_3 |       16.49 | [   10.97,   24.01]
+sigma       |       sigma |        0.61 | [    0.59,    0.64]</code></pre>
 </div>
 <details open="" class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/performance/reference/model_performance.html">model_performance</a></span><span class="op">(</span><span class="va">bayesianModerationModel</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["ELPD"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["ELPD_SE"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["LOOIC"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["LOOIC_SE"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["WAIC"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["R2"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["R2_marginal"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["R2_adjusted"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["R2_adjusted_marginal"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["ICC"],"name":[10],"type":["dbl"],"align":["right"]},{"label":["RMSE"],"name":[11],"type":["dbl"],"align":["right"]},{"label":["Sigma"],"name":[12],"type":["dbl"],"align":["right"]}],"data":[{"1":"-1412.551","2":"20.87065","3":"2825.101","4":"41.74129","5":"2824.551","6":"0.6239301","7":"0.6197338","8":"0.6084155","9":"0.6070031","10":"0.02560379","11":"0.9987337","12":"1.022094","_rn_":"1"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["ELPD"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["ELPD_SE"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["LOOIC"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["LOOIC_SE"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["WAIC"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["R2"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["R2_marginal"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["R2_adjusted"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["R2_adjusted_marginal"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["ICC"],"name":[10],"type":["dbl"],"align":["right"]},{"label":["RMSE"],"name":[11],"type":["dbl"],"align":["right"]},{"label":["Sigma"],"name":[12],"type":["dbl"],"align":["right"]}],"data":[{"1":"-1413.14","2":"21.24283","3":"2826.279","4":"42.48566","5":"2825.532","6":"0.6290751","7":"0.625363","8":"0.6076113","9":"0.6059339","10":"0.0208467","11":"1.000077","12":"1.010892","_rn_":"1"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -1564,8 +1564,8 @@ sigma       |       sigma |        0.61 | [    0.59,    0.65]</code></pre>
 </details><div class="cell-output cell-output-stdout">
 <pre><code># Bayesian R2 with Compatibility Interval
 
-  Conditional R2: 0.624 (95% CI [0.590, 0.657])
-     Marginal R2: 0.620 (95% CI [0.585, 0.651])</code></pre>
+  Conditional R2: 0.629 (95% CI [0.594, 0.659])
+     Marginal R2: 0.625 (95% CI [0.593, 0.656])</code></pre>
 </div>
 </div>
 </section><section id="setting-priors" class="level1" data-number="6"><h1 data-number="6">
@@ -1982,7 +1982,7 @@ loaded via a namespace (and not attached):
 [25] jsonlite_2.1.0       broom_1.0.13         parallel_4.6.2      
 [28] R6_2.6.1             stringi_1.8.9        RColorBrewer_1.1-3  
 [31] parallelly_1.50.0    boot_1.3-32          rpart_4.1.27        
-[34] knitr_1.52           future.apply_1.21.0  bayesplot_1.17.0    
+[34] knitr_1.53           future.apply_1.21.0  bayesplot_1.17.0    
 [37] splines_4.6.2        nnet_7.3-21          timechange_0.4.0    
 [40] tidyselect_1.2.1     rstudioapi_0.19.0    abind_1.4-8         
 [43] yaml_2.3.12          codetools_0.2-20     processx_3.10.0     
