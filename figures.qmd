@@ -59,14 +59,51 @@ publication_theme_bw <- theme_bw(base_size = 16) +
     panel.grid.minor = element_blank(),
     text = element_text(family = "Arial")) # "Gotham"
 
-presentation_theme <- theme_classic(base_size = 30) + 
-  theme(text = element_text(family = "Arial")) # "Gotham"
+# for 16"x9" figure on widescreen presentation slides
+presentation_theme <- presentation_theme <- theme_classic() +
+  theme(
+    text = element_text(family = "Arial"), # "Gotham"
 
-presentation_theme_bw <- theme_bw(base_size = 30) + 
+    # Legend
+    legend.text = element_text(size = 80),
+    legend.title = element_text(size = 85),
+
+    # Axes
+    axis.title = element_text(size = 100),
+    axis.text = element_text(size = 80),
+
+    # Axis ticks
+    axis.ticks.length = unit(0.25, "cm"),
+    axis.ticks = element_line(linewidth = 1.3),
+
+    # Axis label spacing
+    axis.text.x = element_text(margin = margin(t = 5)),
+    axis.text.y = element_text(margin = margin(r = 5))
+  )
+
+# for 16"x9" figure on widescreen presentation slides
+presentation_theme_bw <- presentation_theme_bw <- theme_bw() +
   theme(
     panel.grid.major = element_blank(),
     panel.grid.minor = element_blank(),
-    text = element_text(family = "Arial")) # "Gotham"
+    text = element_text(family = "Arial"), # "Gotham"
+
+    # Legend
+    legend.text = element_text(size = 80),
+    legend.title = element_text(size = 85),
+
+    # Axes
+    axis.title = element_text(size = 100),
+    axis.text = element_text(size = 80),
+
+    # Axis ticks
+    axis.ticks.length = unit(0.25, "cm"),
+    axis.ticks = element_line(linewidth = 1.3),
+
+    # Axis label spacing
+    axis.text.x = element_text(margin = margin(t = 5)),
+    axis.text.y = element_text(margin = margin(r = 5))
+  )
 ```
 
 Usage:
