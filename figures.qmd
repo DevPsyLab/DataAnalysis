@@ -122,6 +122,8 @@ ggplot2::ggplot(
 
 ## PDF
 
+Papers:
+
 ```r
 ggplot2::ggsave(
   filename = "figure.pdf",
@@ -132,7 +134,21 @@ ggplot2::ggsave(
   units = "in")
 ```
 
+Presentations:
+
+```r
+ggplot2::ggsave(
+  filename = "figure.pdf",
+  plot = nameOfggplotObject,
+  device = cairo_pdf,
+  width = 16,
+  height = 9,
+  units = "in")
+```
+
 ## SVG
+
+Papers:
 
 ```r
 ggplot2::ggsave(
@@ -143,7 +159,20 @@ ggplot2::ggsave(
   units = "in")
 ```
 
+Presentations:
+
+```r
+ggplot2::ggsave(
+  filename = "figure.svg",
+  plot = nameOfggplotObject,
+  width = 16,
+  height = 9,
+  units = "in")
+```
+
 ## PNG
+
+Papers:
 
 ```r
 ggplot2::ggsave(
@@ -151,6 +180,18 @@ ggplot2::ggsave(
   plot = nameOfggplotObject,
   width = 9,
   height = 6.5,
+  units = "in",
+  dpi = 300)
+```
+
+Presentations:
+
+```r
+ggplot2::ggsave(
+  filename = "figure.png",
+  plot = nameOfggplotObject,
+  width = 16,
+  height = 9,
   units = "in",
   dpi = 300)
 ```
@@ -174,6 +215,7 @@ ggplot2::ggsave(
 library("petersenlab")
 library("ellipse")
 library("ggplot2")
+library("ggridges")
 library("grid")
 library("reshape")
 library("plyr")
@@ -1107,11 +1149,120 @@ Used for: distribution of one numeric variable
 
 ### Gallery
 
-- Violin chart: <https://r-graph-gallery.com/violin.html>
-- Density chart: <https://r-graph-gallery.com/density-plot.html>
+- Violin plot: <https://r-graph-gallery.com/violin.html>
+- Density plot: <https://r-graph-gallery.com/density-plot.html>
 - Histogram: <https://r-graph-gallery.com/histogram.html>
-- Boxplot: <https://r-graph-gallery.com/boxplot.html>
-- Ridgeline chart: <https://r-graph-gallery.com/ridgeline-plot.html>
+- Box-and-Whisker plot: <https://r-graph-gallery.com/boxplot.html>
+- Ridgeline plot: <https://r-graph-gallery.com/ridgeline-plot.html>
+
+### Violin Plot
+
+```{r}
+ggplot2::ggplot(
+  data = df,
+  mapping = aes(
+    x = outcome,
+    y = ""
+  )
+) +
+  geom_violin(
+    quantiles = c(0.25, 0.5, 0.75),
+    quantile.linetype = "solid"
+  ) + 
+  labs(
+    y = ""
+  ) +
+  theme(axis.ticks.y = element_blank())
+```
+
+### Density Plot
+
+```{r}
+ggplot2::ggplot(
+  data = df,
+  mapping = aes(
+    x = outcome
+  )
+) +
+  geom_density()
+```
+
+### Histogram
+
+```{r}
+ggplot2::ggplot(
+  data = df,
+  mapping = aes(
+    x = outcome
+  )
+) +
+  geom_histogram()
+```
+
+### Box-and-Whisker Plot
+
+```{r}
+ggplot2::ggplot(
+  data = df,
+  mapping = aes(
+    x = outcome
+  )
+) +
+  geom_boxplot() +
+  theme(
+    axis.ticks.y = element_blank(),
+    axis.text.y = element_blank())
+```
+
+### Ridgeline Plot
+
+```{r}
+ggplot2::ggplot(
+  data = df,
+  mapping = aes(
+    x = outcome,
+    y = ""
+  )
+) +
+  ggridges::geom_density_ridges(
+    geom = "density_ridges_gradient",
+    calc_ecdf = TRUE,
+    quantiles = 4,
+    quantile_lines = TRUE
+  ) + 
+  labs(
+    y = ""
+  ) +
+  theme(axis.ticks.y = element_blank())
+```
+
+### Histogram with Overlaid Density and Rug Plot
+
+```{r}
+binWidth <- 15
+
+ggplot2::ggplot(
+  data = df,
+  mapping = aes(
+    x = outcome
+  )
+) +
+  geom_histogram(
+    color = "#000000",
+    fill = "#0099F8",
+    binwidth = binWidth
+  ) +
+  geom_density(
+    aes(y = after_stat(count) * binWidth),
+    color = "#000000",
+    fill = "#F85700",
+    alpha = 0.6 # add transparency
+  ) +
+  geom_rug() +
+  labs(
+    y = "Count"
+  )
+```
 
 ## Bivariate Scatterplots
 
